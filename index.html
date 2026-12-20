@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nile Bloom — BloomNet intranet</title>
+<meta name="claude:search" content="A fictional company intranet for a change-management training simulation. A newsroom, the Project Bridge ERP rollout page, an employee directory with profiles and development needs, a branch report and an archive. Editorial corporate design in red, black and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#0c0c0c,#f2f2f2);--mute:light-dark(#666,#9a9a9a);--rule:light-dark(#e3e3e3,#262626);--soft:light-dark(#f5f5f5,#161616);--red:light-dark(#d4161f,#ff3d47);--blk:#0c0c0c;--serif:Newsreader,Georgia,serif;--cond:'Archivo',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--cond);font-stretch:85%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}@media(max-width:600px){.wrap{padding:0 16px}}
+.kick{font-size:13px;font-weight:700;color:var(--red)}.mute{color:var(--mute)}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink)}
+ul.l{margin:0;padding:0;list-style:none}ul.l li{padding:9px 0 9px 18px;border-top:1px solid var(--rule);position:relative}ul.l li::before{content:"";position:absolute;left:0;top:18px;width:7px;height:2px;background:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff}
+.bar{display:flex;align-items:center;gap:28px;min-height:64px}
+.logo{height:40px;width:auto;flex:none;display:block}.mark{display:flex;align-items:center;gap:10px;font-family:var(--cond);font-stretch:80%;font-weight:900;font-size:22px;letter-spacing:.01em;flex:none}
+.mark i{width:14px;height:14px;background:var(--red);display:block}
+nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;align-self:stretch}
+nav button{flex:none;font-weight:600;font-size:15px;color:#a8a8a8;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;min-height:44px}
+nav button:hover{color:#fff}nav button[aria-selected=true]{color:#fff;border-color:#ff3d47}
+.date{margin-left:auto;font-size:13px;color:#a8a8a8;text-align:right;flex:none;line-height:1.3}
+@media(max-width:480px){.date{display:none}}@media(max-width:860px){.bar{flex-wrap:wrap;gap:0 20px}.date{order:2}nav{order:3;width:100%;border-top:1px solid #2a2a2a}}
+</style>
+<header><div class="wrap bar">
+ <img class="logo" src="img/logo.png" alt="Nile Bloom Company" width="203" height="40">
+ <nav id="nav" role="tablist" aria-label="Sections"></nav>
+ <div class="date"><span id="today"></span><br>Cairo East branch</div>
+</div></header>
+
+<main id="main"></main>
+
+<style>
+footer{border-top:2px solid var(--ink);margin-top:72px;padding:22px 0 30px;font-size:13px;color:var(--mute)}
+#md{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;z-index:8}
+#md .mbox{background:var(--bg);max-width:960px;width:100%;max-height:90vh;overflow:auto;padding:32px;border-top:6px solid var(--red);animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.dg fieldset{border:0;margin:0;padding:0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{cursor:pointer}.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:10px 16px;min-height:44px;border:1px solid var(--ink);font-weight:600;transition:background .15s,color .15s}
+.chips input:checked+span{background:var(--red);border-color:var(--red);color:#fff}.chips input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.dg textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);resize:vertical}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.tg h4{margin:0 0 10px;font-size:13px;font-weight:700;padding-bottom:8px;border-bottom:2px solid var(--ink)}.tg ul.l li:first-child{border-top:0}
+@media(max-width:640px){.tg{grid-template-columns:minmax(0,1fr);gap:20px}#md .mbox{padding:22px}}
+#tp{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#tp .box{background:var(--bg);max-width:420px;width:100%;padding:28px;border-top:4px solid var(--red)}
+#tp input{font:inherit;font-size:16px;padding:12px;border:1px solid var(--rule);width:100%;background:var(--bg);color:var(--ink);margin:12px 0}
+.btn{background:var(--ink);color:var(--bg);padding:12px 18px;min-height:44px;font-weight:700;transition:background .2s}
+.btn:hover,.btn.on{background:var(--red);color:#fff}.btn.alt{background:none;color:var(--ink);border:1px solid var(--rule)}
+</style>
+<footer><div class="wrap" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between">
+ <span id="foot" style="user-select:none">© Nile Bloom Trading &amp; Distribution · New Cairo</span>
+ <span>Fictional company created by LOGIC for a training simulation.</span>
+</div></footer>
+
+<div id="md" role="dialog" aria-modal="true" aria-label="Training needs analysis"><div class="mbox"><button id="mdX" class="btn alt" style="float:right">Close</button><div id="mdBody"></div></div></div>
+<div id="tp" role="dialog" aria-modal="true" aria-label="Trainer controls"><div class="box">
+ <h3 style="font-size:24px">Trainer controls</h3>
+ <div id="tpLock"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN"><div style="display:flex;gap:8px"><button class="btn" id="pinGo">Unlock</button><button class="btn alt" data-close>Close</button></div></div>
+ <div id="tpOpen" hidden><p class="mute" style="margin:10px 0 14px">Participants see the stage in their own link.</p><div id="tpBtns" style="display:grid;gap:8px"></div><p id="tpLink" class="mute" style="font-size:13px;margin:14px 0"></p><button class="btn alt" data-close>Close</button></div>
+</div></div>
+
+<script>
+{
+const PH={
+ 1:{code:'',date:'Sunday 11 April 2027',stage:'Call 1 · 10 weeks before go-live'},
+ 2:{code:'k2m7',date:'Sunday 9 May 2027',stage:'Call 2 · 6 weeks before go-live'},
+ 3:{code:'r8q3',date:'Sunday 11 July 2027',stage:'Call 3 · 3 weeks after go-live'},
+ 4:{code:'z5w9',date:'Sunday 17 October 2027',stage:'Call 4 · 4 months after go-live'}};
+let P=1,tab='home',who='ehsan';
+const at=o=>{if(o==null||typeof o!=='object'||Array.isArray(o))return o;let v;for(const k of Object.keys(o).sort())if(+k<=P)v=o[k];return v};
+const $=i=>document.getElementById(i);
+const ul=a=>`<ul class="l">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+
+/* ---------- NEWS ---------- */
+const TILES=[
+ {ph:[1,2],v:'64%',l:'of staff can\'t say why Bridge is coming',n:'March pulse survey, 1,034 replies',r:1},
+ {ph:[1,2],v:'18 days',l:'from order to cash',n:'Industry average: 9 days',r:1},
+ {ph:[1,2],v:'EGP 52M',l:'stock written off last year',n:'3 branches showed stock that wasn\'t on the shelves',r:1},
+ {ph:[1,2],v:'14 days',l:'to close the month',n:'38 spreadsheets reconciled by hand',r:1},
+ {ph:[1,2],v:'22%',l:'of revenue from our largest client',n:'Needs live stock visibility by September',r:1},
+ {ph:[1,2],v:'Dec 2028',l:'legacy system support ends',n:'No fixes or security patches after that',r:1},
+ {ph:[1,2,3],v:'96%',l:'stock accuracy in the Branch 7 pilot',n:'Up from 71% · order time halved'},
+ {ph:[1,2],v:'4 weeks',l:'of parallel running after go-live',n:'Plus a super-user per department and a 3-month help desk'},
+ {ph:[2],v:'7:00 a.m.',l:'the only branch training slot',n:'Before the shift. No other slots',r:1},
+ {ph:[2],v:'Delayed',l:'regional hub decision',n:'Now expected "in March"',r:1},
+ {ph:[3],v:'12 of 12',l:'branches live on Bridge',n:'Since 20 June 2027'},
+ {ph:[3],v:'18 July',l:'end of parallel running',n:'The legacy system closes for daily use'},
+ {ph:[3],v:'3 months',l:'on-site help desk',n:'Open until 20 September'},
+ {ph:[4],v:'Open',l:'legacy system still available',n:'"For emergencies", until further notice',r:1},
+ {ph:[4],v:'5 days',l:'to answer a Bridge ticket',n:'Because of high demand',r:1},
+ {ph:[4],v:'Speed',l:'still the basis of the sales bonus',n:'2027 scheme unchanged',r:1},
+ {ph:[4],v:'Excel',l:'format for the weekly sales report',n:'Regional office template, every Thursday',r:1}];
+const HEAD=[
+ {p:1,d:'10 Mar',t:'HR',h:'No more month-end overtime, and commission paid automatically and on time'},
+ {p:1,d:'2 Mar',t:'Brand',h:'The CEO wants the new Nile Bloom logo unveiled on go-live day'},
+ {p:1,d:'18 Feb',t:'Partner',h:'Orion Systems, the vendor behind Bridge, ranked global top 3'},
+ {p:1,d:'20 Jan',t:'Market',h:'Competitor Delta Express launches next-day delivery in the Delta'},
+ {p:2,d:'25 Apr',t:'Process',h:'Operational questions move from branch huddles to tickets'},
+ {p:2,d:'22 Apr',t:'Finance',h:'Every Bridge sales order will pass an automatic credit check'},
+ {p:2,d:'20 Apr',t:'Cairo East',h:'Mahmoud Saber leaves the warehouse team'},
+ {p:3,d:'1 Jul',t:'CEO',h:'Tarek Mansour visits Cairo East to thank the team'},
+ {p:4,d:'12 Sep',t:'Finance',h:'Manual entries without a Bridge reference still accepted'},
+ {p:4,d:'20 Sep',t:'Welcome',h:'Ziad Mostafa joins Cairo East sales'}];
+
+/* ---------- PEOPLE ---------- */
+const PEOPLE={
+ ehsan:{n:'Ehsan El-Sayed',r:'Operations Manager, Cairo East',exp:'6 years at Nile Bloom · 8 years in logistics before',
+  about:'Joined Nile Bloom in 2021, after Project Horizon, and runs Cairo East through three team leads. Reports to Hesham Fawzy, Regional Director. In his 360 feedback, colleagues called him "sincere and hands-on", said he "wants quick answers", and said he "can get impatient under pressure".',
+  jd:['Runs daily branch operations: sales orders, warehouse, accounts payable and procurement','Leads 25 people through three team leads and the procurement officer','Owns Bridge adoption at Cairo East: communication, training and readiness','Decides alone on schedules, roles, training slots, the branch super-user, recognition and how mistakes are handled','Escalates to the regional director: bonus rules, head office decisions, Finance policy, system access and reporting formats'],
+  tech:['Branch operations planning: order-to-cash, stock accuracy and on-time payments','Reading branch performance data to spot problems early','Preparing an evidence-based case to escalate to the regional director'],
+  soft:{1:['Explaining the reasons for a change to the team in plain terms','Listening to concerns before giving answers'],
+   2:['Handling resistance without threats or ultimatums','Patience under pressure: 360 feedback says he "can get impatient"','Building trust with staff who went through Project Horizon'],
+   3:['Coaching each team lead according to need, not one fix for all','Trusting and delegating to experienced staff'],
+   4:['Giving recognition consistently, not only at launch','Handling mistakes privately and constructively']},
+  erp:{1:['Bridge manager briefing: completed','Cairo East go-live plan: training, super-users and parallel running'],
+   2:['Tracking readiness: 10 of 25 trained, 6 of 20 in the practice system','Finding super-users: 1 volunteer of the 4 needed'],
+   3:['Bridge end-user course: completed','Using Bridge reports to follow each person\'s progress'],
+   4:['Reading Bridge usage data: 88% → 61% over four months','Working with IT on legacy system access and the slow quote screen']}},
+ qamar:{n:'Qamar Abdel-Aziz',r:'Warehouse Lead',exp:'15 years at Nile Bloom · leading the warehouse since 2017',
+  about:'Started at Cairo East as a storekeeper in 2012. Designed the branch\'s bin-location system and was Cairo East employee of the year in 2022. Went through Project Horizon in 2019, which warehouse staff had no say in designing.',
+  jd:['Runs daily picking, packing and dispatch','Leads and schedules a team of nine storekeepers and pickers','Runs stock counts and investigates gaps','Trains new warehouse staff'],
+  tech:['Warehouse layout and bin-location design: expert level','Stock counts and variance investigation: strong','Training and onboarding new warehouse staff'],
+  soft:{1:['Openness to new ways of working after 15 years of set routines'],
+   2:['Working with younger colleagues and project staff as peers','Sharing warehouse know-how to shape the new process'],
+   3:['Confidence to work without the printed checklist','Coaching others on Bridge warehouse steps'],
+   4:['Staying motivated when effort goes unrecognised']},
+  erp:{1:['Bridge end-user course: not yet scheduled','Bridge warehouse module: pick lists, stock counts and goods receipt'],
+   2:['Bridge end-user course: booked, not attended','Hands-on time in the practice system'],
+   3:['Quiz 92%: knows every step, including exceptions','Speed on pick lists: 4 → 9 minutes, errors 1.5%'],
+   4:['No open Bridge need: uses Bridge for everything']}},
+ nour:{n:'Nour Hassan',r:'Accounts Payable Lead',exp:'10 years at Nile Bloom · team lead since 2023',
+  about:'Joined as an accounts payable clerk in 2017 and leads a team of four clerks. Careful and well liked. Volunteered as a tester for Project Horizon in 2019.',
+  jd:['Enters and posts supplier invoices','Runs the three-way match: purchase order, goods receipt and invoice','Resolves supplier queries and payment issues','Prepares branch payables for month-end close'],
+  tech:['Accounts payable controls and the three-way match','Supplier query and payment issue resolution','Month-end payables close'],
+  soft:{1:['Confidence to take on new responsibilities after a difficult past project'],
+   2:['Trust in the process after Project Horizon','Speaking up about concerns early'],
+   3:['Confidence to act without a safety net: keeps a personal Excel copy of every invoice','Asking for help early instead of struggling alone'],
+   4:['Rebuilding confidence after being named in a team meeting']},
+  erp:{1:['Bridge end-user course: not yet scheduled','Bridge accounts payable module: invoice entry, matching and posting'],
+   2:['Bridge end-user course: attended','Practice on invoice entry before go-live'],
+   3:['Quiz 55%, 12 help tickets a week','Three-way match in Bridge: which number has to match which','Invoice speed (8 → 25 minutes) and accuracy (14% rejected)'],
+   4:['Posting in Bridge again: a colleague currently posts Nour\'s invoices','Three-way match in Bridge']}},
+ shams:{n:'Shams Ragab',r:'Sales Supervisor',exp:'20 years in sales · 9 at Nile Bloom',
+  about:'Joined Nile Bloom in 2018 after 11 years with two other distributors, and has led the Cairo East sales team since 2021. Named fastest order closer in Cairo & Delta in 2025. A large part of Shams\'s pay is a bonus based on how fast orders close.',
+  jd:['Leads and coaches seven sales representatives','Enters and releases customer orders','Manages key customer accounts in the branch area','Sends the weekly sales report to the regional office'],
+  tech:['Key account management and closing orders: strong','Customer credit risk and payment terms','Sales reporting and forecasting'],
+  soft:{1:['Openness to learning a new system after 20 years in sales'],
+   2:['Seeing the change from the company\'s side, beyond the personal bonus','Raising concerns constructively'],
+   3:['Accepting feedback on own skill gaps','Role-modelling the new system for the sales team'],
+   4:['Leading the team toward Bridge, not around it']},
+  erp:{1:['Bridge end-user course: not yet scheduled','Bridge sales module, including the automatic credit check'],
+   2:['Bridge end-user course: booked, not attended','How the credit check affects order time'],
+   3:['Bridge end-user course: skipped ("I\'ve used sales systems for 20 years")','How the credit check works and why 18% of orders are blocked','Order entry from start to finish in Bridge'],
+   4:['Quoting in Bridge instead of the legacy system','The credit check process in Bridge']}},
+ youssef:{n:'Youssef Adel',r:'Procurement Officer',exp:'3 years at Nile Bloom',
+  about:{1:'Handles purchasing for Cairo East and joined Nile Bloom in 2024.',2:'Handles purchasing for Cairo East and joined Nile Bloom in 2024. The only colleague in the branch to volunteer as a Bridge super-user.'},
+  jd:['Raises purchase orders','Follows up with suppliers on deliveries','Keeps supplier data up to date'],
+  tech:['Purchase order processing','Supplier follow-up and delivery tracking','Supplier data quality'],
+  soft:{1:['Building visibility and influence in the branch'],
+   2:['Speaking up for the change without losing the team\'s trust'],
+   3:['Explaining and training peers'],
+   4:['Managing workload and setting limits on extra support work','Career conversation: has asked HR about a transfer']},
+  erp:{1:['Bridge end-user course: not yet scheduled'],
+   2:['Super-user preparation: the branch\'s only volunteer of the four needed'],
+   3:['Quiz 98%, errors 0.3%','Advanced features: returns and multi-currency orders (requested)'],
+   4:['Super-user role is not yet in the job description or objectives','Advanced features: returns and multi-currency orders']}},
+ mariam:{n:'Mariam Fathy',r:'Bridge super-user, project team',exp:'2 years at Nile Bloom',
+  about:'Super-user from the head office project team, assigned to Cairo East for training and go-live. Mariam is 24.',
+  jd:['Runs branch training sessions','Checks transactions and answers questions','Logs issues to the project team'],
+  tech:['Delivering branch training sessions'],soft:['Explaining Bridge in plain language, without project jargon','Working alongside experienced branch staff'],erp:['Bridge super-user training: completed']},
+ hesham:{n:'Hesham Fawzy',r:'Regional Director, Cairo & Delta',exp:'13 years at Nile Bloom · Regional Director since 2020',
+  about:'Leads the five branches of the Cairo & Delta region. Decides on regional reporting and incentive proposals, and takes branch escalations to the executive team.',
+  jd:['Leads the region\'s branch operations managers','Sets regional reporting','Proposes incentive rules to head office','Takes branch escalations to the executive team','Delivers regional sales and service targets'],
+  tech:['Regional reporting and incentive design'],soft:['Supporting branch managers through the change'],erp:{1:['Using Bridge data for regional reporting'],4:['Taking the weekly sales report from Bridge instead of Excel']}},
+ ziad:{p:4,n:'Ziad Mostafa',r:'Sales Representative',exp:'New joiner, September 2027',
+  about:'Joined the Cairo East sales team in September 2027 and reports to Shams Ragab.',jd:['Visits customers','Enters customer orders'],
+  tech:['Nile Bloom products and customers'],soft:['Settling into the sales team'],erp:['Bridge onboarding: not scheduled']}};
+const EXEC=[['Tarek Mansour','Chief Executive Officer'],['Amr Shawky','Chief Financial Officer'],['Mona Kamel','HR Director'],['Sherif Nabil','Chief Information Officer'],['Rania Saleh','Program Director, Project Bridge']];
+
+/* ---------- PAGES ---------- */
+const TABS=[['home','Dashboard'],['bridge','Project Bridge'],['people','People'],['branch','Cairo East'],['archive','Archive',2]];
+function nav(){$('nav').innerHTML=TABS.filter(t=>!t[2]||P>=t[2]).map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}</button>`).join('')}
+
+function home(){
+ const cd={1:['Go-live in','70','days','20 June 2027 · all 12 branches · same day'],2:['Go-live in','42','days','Branch training has started'],3:['Live for','21','days','Bridge went live on 20 June 2027'],4:['Live for','4','months','Bridge went live on 20 June 2027']}[P];
+ const t=TILES.filter(x=>x.ph.includes(P)),h=HEAD.filter(x=>x.p<=P).sort((a,b)=>b.p-a.p);
+ return `<style>
+ .mast{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:40px 0 14px;border-bottom:4px solid var(--ink)}
+ .mast h1{font-size:clamp(40px,7vw,64px);font-stretch:75%}
+ .dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-left:1px solid var(--rule)}
+ .cd{grid-column:span 2;grid-row:span 2;background:var(--blk);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+ .cd b{font-family:var(--cond);font-stretch:75%;font-weight:900;font-size:clamp(96px,13vw,168px);line-height:.85;color:var(--red)}
+ .cd button{border-top:1px solid #333;padding-top:14px;text-align:left;font-weight:600;transition:color .2s}.cd button:hover{color:var(--red)}
+ .tile{padding:20px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:6px;transition:background .2s}
+ .tile:hover{background:var(--soft)}.tile .v{font-family:var(--cond);font-stretch:80%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1}
+ .tile.r .v{color:var(--red)}.tile .lb{font-weight:600;line-height:1.3}.tile .n{font-size:13px;color:var(--mute);margin-top:auto;line-height:1.35}
+ .hl{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:40px}.hl h2{font-size:24px}
+ .hl ol{list-style:none;margin:0;padding:0}.hl li{display:grid;grid-template-columns:64px 96px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule);align-items:baseline}
+ .hl li:last-child{border-bottom:1px solid var(--rule)}.hl li b{font-weight:600}
+ .hq{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end;margin-top:56px;padding-top:40px;border-top:4px solid var(--ink)}.hq img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;filter:grayscale(.15)}.hq h2{font-size:clamp(36px,5vw,56px);font-stretch:75%;margin-top:8px}
+ .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:28px}
+ .figs div{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule)}.figs div:nth-child(even){padding-left:16px;border-left:1px solid var(--rule)}.figs b{display:block;font-family:var(--cond);font-stretch:80%;font-size:32px;font-weight:800}
+ @media(max-width:960px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.hl,.hq{grid-template-columns:minmax(0,1fr);gap:16px}}
+ @media(max-width:520px){.dash{grid-template-columns:minmax(0,1fr)}.cd{grid-column:auto;grid-row:auto}.hl li{grid-template-columns:56px minmax(0,1fr)}.hl li .mute.tg2{display:none}}
+ </style><div class="wrap">
+ <div class="mast"><h1>Today at Nile Bloom</h1><span class="mute" style="font-size:14px">Company dashboard</span></div>
+ <div class="dash">
+  <aside class="cd" aria-label="Bridge countdown"><span style="font-weight:600">Project Bridge</span><div><span style="opacity:.7">${cd[0]}</span><br><b>${cd[1]}</b><br><span style="font-size:20px;font-weight:700">${cd[2]}</span><p style="opacity:.7;margin-top:8px;font-size:14px">${cd[3]}</p></div><button data-tab="bridge">Why we're making the change →</button></aside>
+  ${t.map(x=>`<div class="tile${x.r?' r':''}"><span class="v">${x.v}</span><span class="lb">${x.l}</span><span class="n">${x.n}</span></div>`).join('')}
+ </div>
+ <div class="hl"><h2>In brief</h2><ol>${h.map(x=>`<li><span class="mute" style="font-size:13px">${x.d}</span><span class="kick tg2">${x.t}</span><b>${x.h}</b></li>`).join('')}</ol></div>
+ <section class="hq"><img src="img/hq.jpg" alt="Nile Bloom head office towers in New Cairo" loading="lazy"><div><span class="kick">Head office</span><h2>New Cairo</h2>
+  <div class="figs">${[['12','branches'],['1,200','employees'],['5','regions'],['4','business areas on Bridge']].map(([a,b])=>`<div><b>${a}</b><span class="mute">${b}</span></div>`).join('')}</div></div></section>
+ </div>`}
+
+function bridge(){
+ const now=P<3?1:P===3?3:4;
+ const tl=[['March 2027','Bridge announced'],['April–June','Branch training'],['20 June 2027','Go-live, all 12 branches'],['20 June–18 July','Parallel running'],['Until 20 September','On-site help desk']];
+ const cur={1:1,3:3,4:4}[now];
+ const faq=[['Will jobs be affected?','Bridge is about better processes. Decisions on the regional hub structure will be shared in due course.'],
+  ['Does head office move to Bridge too?','All 12 branches go live on 20 June 2027.'],
+  ['When is training?',P>=2?'Branch sessions run at 7:00 a.m., before the shift.':'Your branch will share the training calendar soon.'],
+  ['Who do I ask for help?',P>=2?'Log a ticket in the Bridge portal. Your department super-user can also help.':'Your department super-user, and the on-site help desk from go-live.'],
+  ['Can I keep my own spreadsheet?','After go-live, Bridge is the only official record.'],
+  ...(P>=4?[['Is the legacy system still available?','Yes, for emergencies, until further notice.']]:[])];
+ return `<style>
+ .bh{background:var(--blk);color:#fff;padding:64px 0 56px}
+ .bh .g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+ .bh h1{font-size:clamp(44px,7vw,80px);font-stretch:75%;line-height:.95}
+ .bh .d{border-left:4px solid var(--red);padding-left:20px}.bh .d b{display:block;font-family:var(--cond);font-stretch:80%;font-size:clamp(30px,4vw,44px);font-weight:800}
+ .sec{padding:56px 0;border-bottom:1px solid var(--rule)}.sec>.wrap>h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:28px}
+ .letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:40px}
+ .letter .t{font:400 20px/1.6 var(--serif);max-width:62ch}.letter .t p+p{margin-top:1em}
+ .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+ .nums div{padding:22px 24px 0 0}.nums div+div{padding-left:24px;border-left:1px solid var(--rule)}
+ .nums b{display:block;font-family:var(--cond);font-stretch:75%;font-weight:900;font-size:clamp(52px,7vw,84px);line-height:1}
+ .ch{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:start}
+ .ch .ar{font-size:40px;color:var(--red);text-align:center;padding-top:28px}
+ .ch h3{font-size:20px;padding-bottom:10px;border-bottom:2px solid var(--ink)}.ch .b h3{border-color:var(--red)}
+ .stake{background:var(--red);color:#fff;padding:56px 0}.stake h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:28px}
+ .stake .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.stake .g div{padding:0 24px 0 0;border-top:2px solid #fff;padding-top:16px}.stake .g div+div{padding-left:24px}
+ .stake b{display:block;font-family:var(--cond);font-stretch:80%;font-size:28px;font-weight:800;margin-bottom:8px}
+ .gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.gain h3{font-size:20px;margin-bottom:12px}
+ .tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--rule)}
+ .tl div{padding:16px 16px 0 0;position:relative}.tl div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;background:var(--bg);border:2px solid var(--mute)}
+ .tl .on::before{background:var(--red);border-color:var(--red)}.tl .on b{color:var(--red)}.tl b{display:block}
+ details{border-bottom:1px solid var(--rule)}summary{padding:18px 0;font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+ summary::after{content:"+";color:var(--red);font-size:22px;line-height:1;transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}details p{padding:0 0 18px;max-width:65ch}
+ @media(max-width:760px){.bh .g,.letter,.gain{grid-template-columns:minmax(0,1fr);gap:24px}.ch{grid-template-columns:minmax(0,1fr)}.ch .ar{transform:rotate(90deg);padding:8px 0}
+  .nums,.stake .g{grid-template-columns:minmax(0,1fr)}.nums div+div,.stake .g div+div{padding-left:0;border-left:0}.nums div,.stake .g div{padding-bottom:20px}
+  .tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--rule);margin-left:6px}.tl div{padding:0 0 18px 22px}.tl div::before{top:4px;left:-7px}}
+ </style>
+ <section class="bh"><div class="wrap g"><div><span class="kick" style="color:var(--red)">Project Bridge</span><h1 style="margin-top:14px">One system for every branch.</h1></div>
+  <div class="d"><span style="opacity:.7">${P>=3?'Live since':'Go-live'}</span><b>20 June 2027</b><span style="opacity:.7">Sales · procurement · inventory · finance</span></div></div></section>
+ <section class="sec"><div class="wrap letter"><div><span class="kick">From the CEO</span><h2 style="font-size:28px;margin-top:10px">Tarek Mansour</h2><p class="mute" style="font-size:14px;margin-top:6px">1 March 2027</p></div>
+  <div class="t"><p>Dear colleagues,</p><p>For years we have run Nile Bloom on our legacy system and a growing pile of spreadsheets. They served us well, but they are now holding us back.</p><p>Our largest customer, who brings us 22% of our revenue, has told us that from September 2027 they need live visibility of our stock. If we can't give it, they will move the contract to a competitor. At the same time, the vendor behind the legacy system ends all support in December 2028, and the market isn't waiting for us.</p><p>Bridge is our answer. We have tested it in Alexandria, and it works. I would also like Bridge's launch day to be the day we unveil our new Nile Bloom logo, a new start in every sense.</p><p>I'm counting on each of you.</p></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Where we stand today</h2><div class="nums">${[['18 days','From order to cash. The industry average is 9 days.'],['EGP 52M','Stock written off last year. Three branches showed stock on screen that wasn\'t on the shelves.'],['14 days','To close the month, because 38 spreadsheets are reconciled by hand.']].map(([a,b])=>`<div><b>${a}</b><p class="mute" style="margin-top:8px">${b}</p></div>`).join('')}</div></div></section>
+ <section class="sec"><div class="wrap"><h2>What is changing</h2><div class="ch"><div><h3>Today</h3>${ul(['The legacy system, built in-house years ago','38 separate spreadsheets across sales, procurement, inventory and finance','Each branch keeps its own copies'])}</div><div class="ar" aria-hidden="true">→</div>
+  <div class="b"><h3>With Bridge</h3>${ul(['One ERP, built on Orion Systems','Sales, procurement, inventory and finance in one place','Live stock for every branch','All 12 branches go live on the same day','The legacy system and Bridge run side by side for 4 weeks'])}</div></div></div></section>
+ <section class="stake"><div class="wrap"><h2>If we stand still</h2><div class="g">${[['September 2027','Our largest customer (22% of revenue) needs live stock visibility, or moves the contract.'],['December 2028','The legacy system loses all vendor support: no fixes, no updates, no security patches.'],['Last quarter','A competitor launched next-day delivery in the Delta region.']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div></section>
+ <section class="sec"><div class="wrap"><h2>What Bridge brings</h2><div class="gain">
+  <div><h3>Proven at Branch 7</h3><p>In a 3-month pilot in Alexandria, stock accuracy rose from <b>71% to 96%</b> and order processing time <b>halved</b>.</p></div>
+  <div><h3>Support for everyone</h3>${ul(['A trained super-user in every department','4 weeks of parallel running','A 3-month on-site help desk'])}</div>
+  <div><h3>For you</h3>${ul(['No more month-end overtime','Sales commission calculated automatically and paid on time'])}</div></div>
+  <p class="mute" style="margin-top:32px;font-size:14px">Our partner, Orion Systems, is ranked among the global top 3 ERP vendors by industry analysts.</p></div></section>
+ <section class="sec"><div class="wrap"><h2>Timeline</h2><div class="tl">${tl.map(([a,b],i)=>`<div class="${i===cur?'on':''}"><b>${a}</b><span class="mute">${b}</span></div>`).join('')}</div></div></section>
+ <section class="sec" style="border:0"><div class="wrap"><h2>Questions we hear</h2><div style="max-width:860px">${faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`}
+
+function people(){
+ const item=(k,ind)=>{const x=PEOPLE[k];if(x.p&&x.p>P)return '';return `<button class="it${who===k?' on':''}${ind?' ind':''}" data-who="${k}"><span class="mo">${ini(x.n)}</span><span><b>${x.n}</b><span>${x.r}</span></span></button>`};
+ const x=PEOPLE[who];
+ return `<style>
+ .ph{padding:40px 0 14px;border-bottom:4px solid var(--ink);display:flex;justify-content:space-between;align-items:end;gap:16px}.ph h1{font-size:clamp(40px,7vw,64px);font-stretch:75%}
+ .dir{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:56px;padding-top:28px}
+ .tree h3{font-size:13px;font-family:inherit;font-stretch:100%;font-weight:700;color:var(--mute);letter-spacing:0;margin:22px 0 6px}
+ .ex{font-size:14px;line-height:1.4;padding:7px 0;border-bottom:1px solid var(--rule)}.ex span{color:var(--mute)}
+ .it{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--rule);transition:background .2s,padding .2s}
+ .it:hover{background:var(--soft);padding-left:8px}.it b{display:block;font-size:15px}.it b+span{font-size:13px;color:var(--mute)}
+ .it.ind{padding-left:22px;position:relative}.it.ind::before{content:"";position:absolute;left:6px;top:0;bottom:50%;width:10px;border-left:1px solid var(--mute);border-bottom:1px solid var(--mute)}
+ .mo{width:40px;height:40px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--cond);font-weight:800;font-size:15px}
+ .it.on .mo{background:var(--red);color:#fff}.it.on b{color:var(--red)}
+ .pf{position:sticky;top:96px;align-self:start}
+ .pf .hd{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+ .pf .big{width:120px;height:120px;background:var(--blk);color:#fff;display:grid;place-items:center;font-family:var(--cond);font-stretch:75%;font-weight:900;font-size:52px;position:relative}
+ .pf .big::after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;background:var(--red)}
+ .pf h2{font-size:clamp(32px,4vw,46px);font-stretch:80%}
+ .rw{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule)}
+ .rw>h3{font-size:14px;font-family:inherit;font-stretch:100%;font-weight:700;letter-spacing:0}.rw ul.l li:first-child{border-top:0;padding-top:0}.rw ul.l li:first-child::before{top:9px}
+ .rw.tna{grid-template-columns:minmax(0,1fr);gap:16px}.rw.tna>h3{color:var(--red)}.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.tg h4{margin:0 0 10px;font-size:13px;font-weight:700;padding-bottom:8px;border-bottom:2px solid var(--ink)}.tg ul.l li:first-child{border-top:0}
+ @media(max-width:640px){.tg{grid-template-columns:minmax(0,1fr);gap:20px}}
+ @media(max-width:900px){.dir{grid-template-columns:minmax(0,1fr);gap:32px}.pf{position:static}.rw{grid-template-columns:minmax(0,1fr);gap:10px}}
+ @media(max-width:480px){.pf .hd{grid-template-columns:80px minmax(0,1fr);gap:18px}.pf .big{width:80px;height:80px;font-size:34px}}
+ </style><div class="wrap">
+ <div class="ph"><h1>People</h1><span class="mute" style="font-size:14px">Cairo East and the people around it</span></div>
+ <div class="dir"><div class="tree">
+  <h3>Executive team</h3>${EXEC.map(([n,r])=>`<div class="ex"><b>${n}</b> <span>· ${r}</span></div>`).join('')}
+  <h3>Cairo &amp; Delta region</h3>${item('hesham')}
+  <h3>Cairo East branch · 25 people</h3>${item('ehsan')}${item('qamar',1)}${item('nour',1)}${item('shams',1)}${item('youssef',1)}
+  <p class="mute" style="font-size:13px;padding:10px 0 0 22px">Warehouse team ${P>=2?8:9} · Accounts payable 4 · Sales ${P>=4?8:7}</p>
+  ${P>=4?`<h3>New joiner</h3>${item('ziad')}`:''}
+  <h3>Project Bridge team</h3>${item('mariam')}
+ </div>
+ <article class="pf" id="prof" aria-live="polite">
+  <div class="hd"><div class="big" aria-hidden="true">${ini(x.n)}</div><div><h2>${x.n}</h2></div></div>
+  <div class="rw"><h3>Job title</h3><p>${x.r}</p></div>
+  <div class="rw"><h3>Experience</h3><p>${x.exp}</p></div>
+  <div class="rw"><h3>About</h3><p style="font:400 18px/1.55 var(--serif);max-width:62ch">${at(x.about)}</p></div>
+  <div class="rw"><h3>Job description</h3>${ul(x.jd)}</div>
+  <div class="rw tna" style="border-bottom:0">${gate(who)}</div>
+ </article></div></div>`}
+
+function branch(){
+ const row=(h,c,sub)=>`<section class="rp"><div><h2>${h}</h2>${sub?`<p class="mute" style="font-size:14px;margin-top:8px">${sub}</p>`:''}</div><div>${c}</div></section>`;
+ const memo=(d,t,b,c)=>`<div class="memo"><p class="mute" style="font-size:14px">From Ehsan El-Sayed · ${d}</p><h3>${t}</h3><div class="mb">${b}</div>${c?`<div class="th"><p class="kick" style="margin-bottom:6px">${c.length} replies</p>${c.map(([n,q])=>`<div><b>${n}</b><p>${q}</p></div>`).join('')}</div>`:''}</div>`;
+ const quotes=a=>`<div class="qs">${a.map(([n,q,note])=>`<figure><blockquote>${q}</blockquote><figcaption><b>${n}</b>${note?` · ${note}`:''}</figcaption></figure>`).join('')}</div>`;
+ let h='';
+ if(P===1){
+  h+=row('Noticeboard',memo('8 April 2027','Team talk this Sunday','<p>Team, on Sunday I\'ll talk to you about Bridge before the morning shift. Please all be there.</p>'));
+  h+=row('Heard this week',quotes([['Ehsan El-Sayed','"Honestly, most of my team have no idea why we\'re doing this."'],['Qamar Abdel-Aziz','"We\'ve seen systems come and go."'],['Nour Hassan','"Let\'s see what\'s different this time."'],['Shams Ragab','"As long as it doesn\'t slow down my orders."']]));
+ }
+ if(P>=2){
+  h+=row('Noticeboard',memo('18 April 2027','About Bridge','<p>"Team, Nile Bloom is falling behind. Our biggest client leaves if we can\'t show live stock by September, and the old system dies in December next year. This ERP is not optional. Everyone must be fully trained before go-live, and I will be watching performance closely. Our jobs depend on getting this right."</p>',[
+   ['Qamar Abdel-Aziz','I know every corner of that warehouse. Now a 24-year-old with a tablet is going to tell me where things are?'],
+   ['Warehouse colleague','Last time they also promised no job losses. Then 9 people were gone.'],
+   ['Warehouse colleague','Nobody asked one warehouse person how picking actually works. They designed it from a slide.'],
+   ['Nour Hassan','I volunteered for Horizon. When it failed, my name was in the email. Never again.'],
+   ['Accounts colleague','Watch: head office will keep their Excel again. Only branches will suffer.'],
+   ['Sales colleague','The consultants sit at head office and speak in acronyms. They\'re not one of us.'],
+   ['Warehouse colleague','We still don\'t know if our team will be merged into the new hub. They say "March".'],
+   ['Accounts colleague','Training is only at 7 a.m. before the shift. Take it or leave it.'],
+   ['Shams Ragab','My bonus depends on how fast I close orders. The new system adds a credit check to every order. Who pays for that delay?'],
+   ['Sales colleague','We used to solve problems together in the morning huddle. Now we\'re told to log a ticket.'],
+   ['Youssef Adel','Honestly, I\'d like to try it. But if I say that out loud, the team will think I\'m on management\'s side.']]),'Ehsan\'s message to the team, and the replies');
+  h+=row('Readiness',`<div class="scroll"><table><thead><tr><th>Indicator</th><th>Target</th><th>Actual</th></tr></thead><tbody>${[['Attended Bridge training',25,10],['Logged into the practice system',20,6],['Volunteers to be super-users',4,1],['Resignations since the team talk',0,1],['New personal spreadsheets started',0,5]].map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td style="color:var(--red);font-weight:800">${c}</td></tr>`).join('')}</tbody></table></div><p class="mute" style="font-size:14px;margin-top:14px">Qamar has been telling the team to "wait and see". Ehsan on Project Horizon: "I joined in 2021. I only heard it was a mess."</p>`,P===2?'As of 9 May 2027':'Before go-live');
+ }
+ if(P>=3){
+  h+=row('Performance',`<table class="stack"><thead><tr><th>Person</th><th>Training quiz</th><th>Time per task, old → Bridge</th><th>Errors or blocks</th><th>Tickets a week</th></tr></thead><tbody>${[['Shams Ragab','Sales Supervisor, 9 yrs','Skipped','6 → 7 min per order','18% of orders blocked','0'],['Nour Hassan','AP Lead, 10 yrs','55%','8 → 25 min per invoice','14% rejected','12'],['Qamar Abdel-Aziz','Warehouse Lead, 15 yrs','92%','4 → 9 min per pick list','1.5%','1'],['Youssef Adel','Procurement Officer, 3 yrs','98%','10 → 6 min per PO','0.3%','0']].map(r=>`<tr><td><b>${r[0]}</b><br><span class="mute" style="font-size:13px">${r[1]}</span></td>${r.slice(2).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`,'Weeks 1–3 after go-live');
+  h+=row('Explain it, step by step',quotes([['Shams','"I enter the order and press save. If it\'s blocked, the system is buggy."','did not mention the credit check'],['Nour','Explained invoice entry correctly, then: "The three-way match? I know it matters, but I don\'t get which number has to match which."'],['Qamar','Explained every step, including exceptions. "I know what to do. I\'m just slow. I still read my printed checklist for every pick list."'],['Youssef','Explained every step and added two shortcuts the trainer never covered.']]),'Recorded by Mariam Fathy, Bridge super-user');
+  h+=row('Ehsan\'s notes',ul(['Shams skipped training: "I\'ve used sales systems for 20 years." Shams tells the team Bridge "doesn\'t work", and two of Shams\'s reps now email orders to Finance.','Nour keeps a personal Excel copy of every invoice "in case the system loses it": "I know I\'m getting it wrong. I\'m scared to press Post."','Ehsan asked the super-user to check all of Qamar\'s transactions every evening. Qamar: "After 15 years, someone checks my homework."','Youssef asked to learn returns and multi-currency orders "that nobody uses yet".']));
+  h+=row('Noticeboard',memo('8 July 2027','My plan for the next weeks','<p>Qamar, Nour, Shams and Youssef will all attend the same 2-day Bridge refresher next week. After that, I will check every transaction myself for three months.</p>'));
+ }
+ if(P>=4){
+  const u=[['Month 1',88],['Month 2',84],['Month 3',72],['Month 4',61]];
+  h+=row('Bridge usage',`<div class="bars">${u.map(([m,v])=>`<div><span>${m}</span><div class="tr"><i style="width:${v}%;background:${v<70?'var(--red)':'var(--ink)'}"></i></div><b>${v}%</b></div>`).join('')}</div>`,'Share of the team\'s work done in Bridge');
+  h+=row('Since go-live',`<div class="lg">${[['Month 1','Ehsan thanked the team every week for using Bridge. The CEO visited the branch.'],['Month 2','The weekly thanks stopped. Bridge use has not been mentioned in a team meeting since.'],['Month 2','The legacy system stayed open "for emergencies". A price quote takes 1 minute there and 4 minutes in Bridge.'],['Month 2','The regional director still wants the weekly sales report in the old Excel format. Building it from Bridge takes 2 extra hours.'],['Month 3','Help tickets wait 5 days for an answer.'],['Month 3','Finance still accepts manual entries with no Bridge reference.'],['Month 3','Sales bonuses are still paid on order speed only. Bridge orders are slower because of the credit check.'],['Month 3','In a team meeting, Ehsan read out a list of "Bridge mistakes" with names. Nour\'s name was on it.']].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>`);
+  h+=row('The team now',quotes([['Shams','"The old system is faster, and my bonus pays for speed."','quotes in the legacy system again and emails orders'],['Nour','"I won\'t be on that list again."','stopped posting in Bridge; a colleague posts Nour\'s invoices'],['Qamar','"Nobody has said a word since month 1. Sometimes I wonder why I bother."','uses Bridge for everything'],['Youssef','Answers 15–20 colleague questions a week.','not in the job description or objectives; has asked HR about a transfer']]));
+  h+=row('Noticeboard',memo('16 October 2027','Draft: next steps on Bridge','<p>Tomorrow I\'m asking IT to cut legacy system access for our team, and anyone still working on Excel will get a written warning.</p><p class="mute" style="margin-top:10px;font:14px Archivo,sans-serif">Draft, not sent yet.</p>'));
+ }
+ return `<style>
+ .bhd{padding:40px 0 18px;border-bottom:4px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+ .bhd h1{font-size:clamp(40px,7vw,64px);font-stretch:75%}.bhd dl{display:flex;gap:28px;margin:0;font-size:14px}.bhd dt{color:var(--mute)}.bhd dd{margin:0;font-weight:700}
+ .rp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:40px;padding:36px 0;border-bottom:1px solid var(--rule)}.rp>div>h2{font-size:24px}
+ .memo{border-left:4px solid var(--red);padding-left:24px;max-width:820px}.memo h3{font-size:26px;margin:8px 0 12px}.mb{font:400 20px/1.55 var(--serif)}
+ .th{margin-top:24px}.th>div{padding:12px 0;border-top:1px solid var(--rule)}.th b{font-size:14px}
+ .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.qs figure{margin:0;padding:18px 0;border-top:1px solid var(--rule)}
+ .qs blockquote{margin:0;font:400 19px/1.5 var(--serif)}.qs figcaption{font-size:13px;color:var(--mute);margin-top:8px}.qs figcaption b{color:var(--ink)}
+ .bars{display:grid;gap:14px;max-width:760px}.bars>div{display:grid;grid-template-columns:80px minmax(0,1fr) 52px;gap:14px;align-items:center}
+ .tr{height:26px;background:var(--soft)}.tr i{display:block;height:100%}.bars b{font-family:var(--cond);font-size:20px}
+ .lg>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule)}.lg b{color:var(--red)}
+ @media(max-width:860px){.rp{grid-template-columns:minmax(0,1fr);gap:16px}.qs{grid-template-columns:minmax(0,1fr)}.bhd{grid-template-columns:minmax(0,1fr)}}
+ </style><div class="wrap">
+ <div class="bhd"><h1>Cairo East</h1><dl><div><dt>Location</dt><dd>Obour City</dd></div><div><dt>Team</dt><dd>25 people</dd></div><div><dt>Manager</dt><dd>Ehsan El-Sayed</dd></div></dl></div>
+ ${h}</div>`}
+
+function archive(){
+ const A=[['2019','March','Project Horizon launches','Horizon, our new ERP, was built in just 6 months by our external consulting partner. It goes live this month.'],
+  ['2019','March','Thank you, Horizon testers','A big thank you to the colleagues who volunteered to test Horizon, including Nour Hassan (Cairo East).'],
+  ['2019','March','Will Horizon affect jobs?','No. No jobs will be affected by Horizon.'],
+  ['2019','April','Payroll correction','Because of system errors, some salaries for April and May were paid late. We apologise.'],
+  ['2019','May','Horizon issues review','The review found that several errors came from test cases signed off by volunteer testers. Their names were shared with the project board by email.'],
+  ['2019','June','Head office reporting','Head office teams will keep using Excel "for now" while Horizon settles in.'],
+  ['2019','July','Organisational update','9 data-entry roles have been restructured.'],
+  ['2020','May','Horizon retired','Horizon will be switched off from next month. Thank you for your patience.'],
+  ['2020','Annual report','Finance note','Write-off of the Horizon system: EGP 110M.']];
+ const yrs=[...new Set(A.map(a=>a[0]))];
+ return `<style>.ah{padding:40px 0 14px;border-bottom:4px solid var(--ink)}.ah h1{font-size:clamp(40px,7vw,64px);font-stretch:75%}
+ .yr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:40px;padding:32px 0;border-bottom:1px solid var(--rule)}
+ .yr>h2{font-size:clamp(48px,7vw,80px);font-stretch:75%;color:var(--rule);-webkit-text-stroke:1px var(--mute)}
+ .en{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--rule)}.en:first-child{border-top:0;padding-top:0}
+ .en h3{font-size:20px;margin-bottom:4px}.en p{font:400 17px/1.5 var(--serif)}
+ @media(max-width:760px){.yr{grid-template-columns:minmax(0,1fr);gap:12px}.en{grid-template-columns:minmax(0,1fr);gap:4px}}</style>
+ <div class="wrap"><div class="ah"><h1>Archive</h1><p class="mute" style="margin-top:8px">Older BloomNet posts on Project Horizon, 2019–2020</p></div>
+ ${yrs.map(y=>`<section class="yr"><h2>${y}</h2><div>${A.filter(a=>a[0]===y).map(([,m,t,b])=>`<div class="en"><span class="kick">${m}</span><div><h3>${t}</h3><p>${b}</p></div></div>`).join('')}</div></section>`).join('')}</div>`}
+
+/* ---------- DESIRE GATE + TNA ---------- */
+const DOM=['Status','Certainty','Autonomy','Relatedness','Fairness'];
+let SUB={};try{SUB=JSON.parse(localStorage.getItem('nb-desire')||'{}')}catch(e){}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem('nb-desire',JSON.stringify(SUB))}catch(e){}};
+const tnaHTML=k=>{const x=PEOPLE[k];return `<div class="tg">${[['Technical',x.tech],['Soft skills',x.soft],['ERP · Bridge',x.erp]].map(([h,v])=>`<div><h4>${h}</h4>${ul(at(v)||['No needs recorded'])}</div>`).join('')}</div>`};
+function gate(k){
+ const s=SUB[k],n=PEOPLE[k].n.split(' ')[0];
+ if(s&&!s.edit)return `<h3>Training needs analysis</h3><div class="done"><p><span class="mute">Your Desire gaps for ${n}:</span> <b>${s.d.map(esc).join(', ')}</b></p>${s.n?`<p class="mute" style="margin-top:6px">"${esc(s.n)}"</p>`:''}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn" data-open="${k}">View training needs</button><button class="btn alt" data-edit="${k}">Edit my answer</button></div></div>`;
+ const pre=s||{d:[],n:''};
+ return `<h3>Training needs analysis</h3><form class="dg" data-form="${k}"><p style="margin-bottom:14px">Which Desire gaps do you see for ${n}? Submit to see the full training needs.</p>
+  <fieldset><legend class="mute" style="font-size:13px;margin-bottom:8px">Threatened domains · choose one or more</legend><div class="chips">${DOM.map(d=>`<label><input type="checkbox" name="d" value="${d}" id="dg-${k}-${d}"${pre.d.includes(d)?' checked':''}><span>${d}</span></label>`).join('')}</div></fieldset>
+  <label for="dg-${k}-note" class="mute" style="font-size:13px;display:block;margin:16px 0 6px">Your evidence (optional)</label>
+  <textarea id="dg-${k}-note" name="n" rows="2" placeholder="e.g. a quote or event that shows it">${esc(pre.n)}</textarea>
+  <p class="err" role="alert" style="color:var(--red);font-size:14px;min-height:1.4em;margin:6px 0"></p>
+  <button class="btn" type="submit">Submit and see training needs</button></form>`}
+function openTNA(k){const x=PEOPLE[k],s=SUB[k];
+ $('mdBody').innerHTML=`<p class="kick">${x.r}</p><h2 style="font-size:clamp(28px,4vw,40px);margin:6px 0 16px">${x.n}</h2>
+  <p style="padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:22px"><span class="mute">Your Desire gaps:</span> <b>${s.d.map(esc).join(', ')}</b></p>
+  <h3 style="font-size:14px;color:var(--red);margin-bottom:14px;font-family:inherit;font-stretch:100%">Training needs analysis</h3>${tnaHTML(k)}`;
+ $('md').style.display='flex';$('mdX').focus()}
+const closeMd=()=>{$('md').style.display='none';document.querySelector('[data-open]')?.focus()};
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();const k=f.dataset.form;
+ const d=[...f.querySelectorAll('input[name=d]:checked')].map(i=>i.value);if(!d.length){f.querySelector('.err').textContent='Choose at least one domain first.';return}
+ SUB[k]={d,n:f.querySelector('textarea').value.trim()};save();render();openTNA(k)});
+function render(){
+ if(tab==='archive'&&P<2)tab='home';const w=PEOPLE[who];if(!w||(w.p&&w.p>P))who='ehsan';
+ $('today').textContent=PH[P].date;nav();
+ $('main').innerHTML={home,bridge,people,branch,archive}[tab]()}
+function fromHash(){const h=location.hash.slice(1);P=+(Object.keys(PH).find(k=>PH[k].code&&PH[k].code===h)||1);render()}
+const tpBtns=()=>{$('tpBtns').innerHTML=Object.keys(PH).map(k=>`<button class="btn${+k===P?' on':' alt'}" data-ph="${k}">${PH[k].stage}</button>`).join('');$('tpLink').textContent=`Showing ${PH[P].stage}. Link ending: ${PH[P].code?'#'+PH[P].code:'none'}`};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;render();scrollTo(0,0);return}
+ const w=e.target.closest('[data-who]');if(w){who=w.dataset.who;render();if(innerWidth<900)$('prof')?.scrollIntoView({behavior:'smooth'});return}
+ if(e.target.closest('[data-close]'))$('tp').style.display='none';
+ const o=e.target.closest('[data-open]');if(o){openTNA(o.dataset.open);return}
+ const ed=e.target.closest('[data-edit]');if(ed){SUB[ed.dataset.edit].edit=1;render();return}
+ if(e.target.closest('#mdX')||e.target.id==='md'){closeMd();return}
+ const b=e.target.closest('[data-ph]');if(b){const c=PH[b.dataset.ph].code;if(c)location.hash=c;else{history.replaceState(null,'',location.pathname+location.search);fromHash()}tpBtns()}});
+let clicks=0,timer;
+$('foot').addEventListener('click',()=>{clicks++;clearTimeout(timer);timer=setTimeout(()=>clicks=0,800);if(clicks>=3){clicks=0;$('tp').style.display='flex';$('pin').value='';$('pin').focus()}});
+$('pinGo').addEventListener('click',()=>{if($('pin').value==='1911'){$('tpLock').hidden=true;$('tpOpen').hidden=false;tpBtns()}else $('pin').value=''});
+$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinGo').click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('md').style.display==='flex')closeMd()});
+addEventListener('hashchange',()=>{fromHash();if(!$('tpOpen').hidden)tpBtns()});
+try{window.claude?.hot?.snapshot?.(()=>({SUB}))}catch(e){}
+fromHash();
+}
+</script>
+</body>
+</html>
